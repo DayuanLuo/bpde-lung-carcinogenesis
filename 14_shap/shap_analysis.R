@@ -78,7 +78,7 @@ for (i in seq_len(nrow(ml_methods))) {
   auc_results <- c(auc_results,
                    sprintf("%s: %.03f [%.03f, %.03f]",
                            ml_methods$ModelName[i], auc_val,
-                           auc_ci[1], auc_ci[2]))
+                           auc_ci[1], auc_ci[3]))
   plot_colors <- c(plot_colors, color_palette[i])
   plot(roc_obj, print.auc = FALSE, legacy.axes = TRUE, main = "",
        col = color_palette[i], lwd = 3, add = !first_plot)
@@ -91,7 +91,7 @@ dev.off()
 ctrl <- trainControl(method = "repeatedcv", number = 5, classProbs = TRUE,
                      summaryFunction = twoClassSummary,
                      savePredictions = TRUE)
-train_set$Group <- relevel(factor(train_set$Group), ref = "Treatment")
+train_set$Group <- relevel(factor(train_set), ref = "Treatment")
 X_train <- train_set[, -ncol(train_set), drop = FALSE]
 
 set.seed(123)
