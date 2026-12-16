@@ -55,7 +55,7 @@ for (g in genes) {
                               d$or_lci95[i], d$or_uci95[i]),
       check.names = FALSE, stringsAsFactors = FALSE)
     is_sum <- c(is_sum, FALSE)
-    est_v <- c(est_v, d$or[i]); lo_v <- c(est_v, d$or_lci95[i])
+    est_v <- c(est_v, d$or[i]); lo_v <- c(lo_v, d$or_lci95[i])
     up_v <- c(up_v, d$or_uci95[i])
   }
 }
