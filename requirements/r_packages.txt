@@ -1,4 +1,5 @@
 BART
+BiocParallel
 caret
 circlize
 clusterProfiler
@@ -21,6 +22,7 @@ ggrepel
 ggvenn
 glmnet
 grid
+harmony
 ieugwasr
 igraph
 impute
@@ -29,9 +31,11 @@ kernlab
 klaR
 limma
 MASS
+Matrix
 mboost
 openxlsx
 org.Hs.eg.db
+patchwork
 pheatmap
 plsRglm
 plyr
@@ -43,8 +47,12 @@ readxl
 regplot
 rmda
 rms
+scales
+scDblFinder
 seqinr
+Seurat
 shapviz
+SingleCellExperiment
 snowfall
 stringr
 sva
@@ -52,4 +60,5 @@ tgp
 tidyverse
 TwoSampleMR
 WGCNA
+wordcloud
 xgboost
