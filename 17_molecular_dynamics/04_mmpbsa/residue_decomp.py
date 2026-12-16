@@ -53,7 +53,7 @@ for res, m in summary[:15]:
         tag, m["van der Waals"], m["Electrostatic"],
         m["Polar Solvation"], m["Non-Polar Solv."], m["TOTAL"]))
 
-print("\nUnfavorable residues (TOTAL > 0.5)")
+print("\nUnfavorable residues (TOTAL > 0)")
 for res, m in summary:
     if m["TOTAL"] > 0.5:
         print("%-14s TOTAL %6.2f" %
