@@ -69,7 +69,7 @@ def moleculetype_name(itp_path):
         if not inmol or not s or s.startswith(";"):
             continue
         return s.split()[0]
-    raise SystemExit("no [ moleculetype ] found in %s" % itp)
+    raise SystemExit("no [ moleculetype ] found in %s" % itp_path)
 
 
 def main():
