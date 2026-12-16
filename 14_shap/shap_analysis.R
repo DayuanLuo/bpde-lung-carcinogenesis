@@ -37,7 +37,7 @@ test_selected <- test_exp[, c(selected_genes, "Type")]
 df_expr <- rbind(train_selected, test_selected)
 colnames(df_expr)[ncol(df_expr)] <- "Group"
 df_expr$Group <- ifelse(df_expr$Group == 0, "Control", "Treatment")
-df_expr$Group <- as.factor(df_expr)
+df_expr$Group <- as.factor(df_expr$Group)
 df_expr <- na.omit(df_expr)
 
 set.seed(123)
@@ -91,7 +91,7 @@ dev.off()
 ctrl <- trainControl(method = "repeatedcv", number = 5, classProbs = TRUE,
                      summaryFunction = twoClassSummary,
                      savePredictions = TRUE)
-train_set$Group <- relevel(factor(train_set), ref = "Treatment")
+train_set$Group <- relevel(factor(train_set$Group), ref = "Treatment")
 X_train <- train_set[, -ncol(train_set), drop = FALSE]
 
 set.seed(123)
