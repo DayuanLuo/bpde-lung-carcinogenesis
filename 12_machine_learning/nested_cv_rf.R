@@ -137,8 +137,8 @@ RunSVM <- function(Train_set, Train_label, mode, classVar) {
 
 RunML <- function(method, Train_set, Train_label, mode = "Model", classVar) {
   method <- gsub(" ", "", method)
-  method_name <- gsub("(\w+)\[(.+)\]", "\1", method)
-  method_param <- gsub("(\w+)\[(.+)\]", "\2", method)
+  method_name <- gsub("(\\w+)\\[(.+)\\]", "\\1", method)
+  method_param <- gsub("(\\w+)\\[(.+)\\]", "\\2", method)
   method_param <- switch(method_name,
     "Enet" = list(alpha = as.numeric(gsub("alpha=", "", method_param))),
     "Stepglm" = list(direction = method_param),
@@ -214,7 +214,7 @@ build_models <- function(Train_set, Train_class, methods, preTrain.method, class
 
   model <- list()
   for (method in methods) {
-    parts <- strsplit(method, "\+")[[1]]
+    parts <- strsplit(method, "\\+")[[1]]
     if (length(parts) == 1) parts <- c("simple", parts)
     vars <- preTrain.var[[parts[1]]]
     if (length(vars) <= 2) {
@@ -318,7 +318,7 @@ Test_set <- apply_scale(Test_expr, sp_full)
 methodRT <- read.table("12_machine_learning/refer.txt", header = TRUE,
                       sep = "\t", check.names = FALSE)
 methods <- gsub("-| ", "", methodRT$Model)
-preTrain.method <- unique(unlist(lapply(strsplit(methods, "\+"),
+preTrain.method <- unique(unlist(lapply(strsplit(methods, "\\+"),
                                        function(x) rev(x)[-1])))
 message("Model combinations: ", length(methods),
         "; selectors: ", length(preTrain.method))
