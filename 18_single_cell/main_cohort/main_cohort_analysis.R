@@ -258,7 +258,7 @@ get_metadata <- function(seu_obj, reductions = "umap", coord_scale = 0.8, color)
 cell_order <- function(dat) {
   celltypes <- names(table(dat$Cluster)); new_dat <- list()
   for (i in seq_along(celltypes)) {
-    dat$Cluster <- as.character(dat)
+    dat$Cluster <- as.character(dat$Cluster)
     dat1 <- dat[dat$Cluster == celltypes[i], ]; dat1$x_polar <- seq_len(nrow(dat1)); new_dat[[i]] <- dat1
   }
   do.call("rbind", new_dat)
