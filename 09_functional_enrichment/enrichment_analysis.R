@@ -14,7 +14,7 @@ enrich_kegg <- enrichKEGG(gene = unique(id_map$ENTREZID), organism = "hsa",
                           pAdjustMethod = "BH", minGSSize = 5, maxGSSize = 10000)
 kegg_readable <- setReadable(enrich_kegg, OrgDb = org.Hs.eg.db, keyType = "ENTREZID")
 kegg_result <- mutate(as.data.frame(kegg_readable),
-                      RichFactor = Count / as.numeric(sub("/\d+", "", BgRatio)),
+                      RichFactor = Count / as.numeric(sub("/\\d+", "", BgRatio)),
                       FoldEnrichment = parse_ratio(GeneRatio) / parse_ratio(BgRatio))
 write.xlsx(kegg_result, "09_functional_enrichment/enrichment_kegg.xlsx")
 
