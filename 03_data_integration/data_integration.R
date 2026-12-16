@@ -53,7 +53,7 @@ datasets <- list(
   GSE18842 = exp_GSE18842,
   GSE32665 = exp_GSE32665,
   GSE151103_1 = exp_GSE151103[, rownames(phe_151103_123), drop = FALSE],
-  GSE151103_2 = exp_GSE15103[, rownames(phe_151103_237), drop = FALSE],
+  GSE151103_2 = exp_GSE151103[, rownames(phe_151103_237), drop = FALSE],
   GSE67061_GPL17077 = exp_GSE67061_GPL17077,
   GSE67061_GPL6480 = exp_GSE67061_GPL6480
 )
