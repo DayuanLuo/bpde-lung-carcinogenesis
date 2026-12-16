@@ -109,7 +109,7 @@ with open(os.path.join(D, "hbonds.tsv"), "w") as fh:
     for key, cnt in sorted(events.items(), key=lambda kv: -kv[1]):
         fh.write(f"{key}\t{cnt}\t{cnt/nframe*100:.1f}\t"
                  f"{np.mean(event_dist[key]):.3f}\t"
-                 f"{np.degrees(np.mean(event_ang[key])):>8.1f}\n")
+                 f"{np.degrees(np.mean(event_ang[key])):.1f}\n")
 
 with open(os.path.join(D, "hbnum_per_frame.xvg"), "w") as fh:
     fh.write("@title H-bond count per frame\n@xaxis Time (ns)\n@yaxis Number\n")
